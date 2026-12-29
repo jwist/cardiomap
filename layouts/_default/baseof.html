@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  <link rel="icon" href="{{ "img/logo.png" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+</head>
+<body>
+  {{ with site.Params.draft_banner }}<div class="draft">{{ . }}</div>{{ end }}
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="{{ "" | relURL }}"><img src="{{ "img/logo.png" | relURL }}" alt="CardioMap"></a>
+      <nav>
+        <a href="{{ "#how" | relURL }}">How it works</a>
+        <a href="{{ "#panel" | relURL }}">The panel</a>
+        <a href="{{ "#evidence" | relURL }}">Evidence</a>
+        <a href="{{ "#programme" | relURL }}">Programme</a>
+        <a href="{{ "#team" | relURL }}">Team</a>
+        <a href="{{ "#contact" | relURL }}">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>CardioMap Pty Ltd, Perth, Western Australia.</p>
+      <p class="muted">CardioMap is not yet registered as a medical device in any country. Results shown on this site are from research studies.</p>
+    </div>
+  </footer>
+</body>
+</html>

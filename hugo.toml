@@ -1,0 +1,12 @@
+baseURL = "https://jwist.github.io/cardiomap/"
+languageCode = "en-gb"
+title = "CardioMap"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "A cardiometabolic blood panel read by a benchtop NMR analyser: eight results from one measurement, without reagents."
+  draft_banner = "Draft website, for discussion. Not for distribution."
+  noindex = true
+
+[markup.goldmark.renderer]
+  unsafe = true
