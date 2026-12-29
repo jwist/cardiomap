@@ -74,13 +74,13 @@ team:
   title: "Team"
   people:
     - name: "Professor Jeremy Nicholson"
-      role: "Chief Scientific Adviser"
+      role: "Co-founder, scientific direction"
       text: "A pioneer in metabolic phenotyping and systems medicine, Clarivate Highly Cited Researcher with more than 800 peer-reviewed papers, Fellow of the UK Academy of Medical Sciences."
     - name: "Professor Elaine Holmes"
-      role: "Chief Scientific Officer"
+      role: "Co-founder, scientific direction"
       text: "Computational biologist and Australian Laureate Fellow, who has led approaches to biomarker discovery. Fellow of the Australian Academy of Science."
     - name: "Professor Julien Wist"
-      role: "Chief Technology Officer"
+      role: "Co-founder, Chief Executive Officer"
       text: "Expert in computational spectroscopy and the development of NMR technologies for biomedical applications. Fellow of the Royal Society of Chemistry."
   partner: "CardioMap runs on the Bruker Fourier 80 benchtop NMR analyser."
 
