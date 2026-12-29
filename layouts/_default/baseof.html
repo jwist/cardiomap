@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="{{ site.LanguageCode }}">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ site.Params.description }}">
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
   <link rel="icon" href="{{ "img/logo.png" | relURL }}">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
@@ -13,22 +13,25 @@
   {{ with site.Params.draft_banner }}<div class="draft">{{ . }}</div>{{ end }}
   <header class="top">
     <div class="wrap top-row">
-      <a class="brand" href="{{ "" | relURL }}"><img src="{{ "img/logo.png" | relURL }}" alt="CardioMap"></a>
-      <nav>
-        <a href="{{ "#how" | relURL }}">How it works</a>
-        <a href="{{ "#panel" | relURL }}">The panel</a>
-        <a href="{{ "#evidence" | relURL }}">Evidence</a>
-        <a href="{{ "#programme" | relURL }}">Programme</a>
-        <a href="{{ "#team" | relURL }}">Team</a>
-        <a href="{{ "#contact" | relURL }}">Contact</a>
+      <a class="brand" href="{{ "" | relURL }}"><img src="{{ "img/logo.png" | relURL }}" alt="CardioMap home"></a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+      <label for="menu-toggle" class="burger" aria-label="Menu"><span></span><span></span><span></span></label>
+      <nav class="menu" aria-label="Main">
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} class="current" aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
       </nav>
     </div>
   </header>
   <main>{{ block "main" . }}{{ end }}</main>
   <footer class="foot">
-    <div class="wrap">
-      <p>CardioMap Pty Ltd, Perth, Western Australia.</p>
-      <p class="muted">CardioMap is not yet registered as a medical device in any country. Results shown on this site are from research studies.</p>
+    <div class="wrap foot-row">
+      <div>
+        <p>CardioMap Pty Ltd, Perth, Western Australia.</p>
+        <p class="muted">CardioMap is not yet registered as a medical device in any country. Results shown on this site are from research studies.</p>
+      </div>
+      <nav class="foot-links">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>
     </div>
   </footer>
 </body>

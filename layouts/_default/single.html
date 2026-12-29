@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap">
+    {{ with .Params.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+<section class="page-body">
+  <div class="wrap prose">
+    {{ .Content }}
+    {{ with .Params.next }}<p class="next"><a href="{{ .url | relURL }}">{{ .label }} →</a></p>{{ end }}
+  </div>
+</section>
+{{ end }}

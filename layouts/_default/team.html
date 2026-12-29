@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap">
+    {{ with .Params.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+<section class="page-body">
+  <div class="wrap">
+    <div class="cols3">
+      {{ range .Params.people }}<div class="person"><h3>{{ .name }}</h3><p class="role">{{ .role }}</p><p>{{ .text }}</p></div>{{ end }}
+    </div>
+    {{ with .Params.partner }}<p class="muted partner">{{ . }}</p>{{ end }}
+    {{ with .Params.next }}<p class="next"><a href="{{ .url | relURL }}">{{ .label }} →</a></p>{{ end }}
+  </div>
+</section>
+{{ end }}

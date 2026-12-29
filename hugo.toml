@@ -1,7 +1,7 @@
 baseURL = "https://jwist.github.io/cardiomap/"
-languageCode = "en-gb"
+locale = "en-gb"
 title = "CardioMap"
-disableKinds = ["taxonomy", "term", "RSS"]
+disableKinds = ["taxonomy", "term", "RSS", "section"]
 
 [params]
   description = "A cardiometabolic blood panel read by a benchtop NMR analyser: eight results from one measurement, without reagents."
@@ -10,3 +10,33 @@ disableKinds = ["taxonomy", "term", "RSS"]
 
 [markup.goldmark.renderer]
   unsafe = true
+
+# The hamburger menu, in this order.
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "Why it matters"
+  pageRef = "/why"
+  weight = 2
+[[menus.main]]
+  name = "How it works"
+  pageRef = "/how"
+  weight = 3
+[[menus.main]]
+  name = "The panel and the evidence"
+  pageRef = "/science"
+  weight = 4
+[[menus.main]]
+  name = "From research to the clinic"
+  pageRef = "/programme"
+  weight = 5
+[[menus.main]]
+  name = "Team"
+  pageRef = "/team"
+  weight = 6
+[[menus.main]]
+  name = "Contact"
+  pageRef = "/contact"
+  weight = 7
